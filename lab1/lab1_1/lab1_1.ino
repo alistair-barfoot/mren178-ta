@@ -21,32 +21,62 @@ const int pin_d6 = 6;
 const int pin_d7 = 7; 
 const int pin_BL = 10; 
 LiquidCrystal lcd(pin_RS,  pin_EN,  pin_d4,  pin_d5,  pin_d6,  pin_d7);
+int num = 100;
 
 void setup() {
   Serial.begin(9600);
   lcd.begin(16, 2);
-  lcd.setCursor(0,1);
-  lcd.print("Press Key:");
+  lcd.setCursor(0,0);
+  lcd.print("number:");
 }
 
 void loop() {
   int x;
   x = analogRead (0);
   Serial.println(x);
-  lcd.setCursor(10,1);
   if (x < 60) {
-    lcd.print ("Right ");
+    // lcd.print ("Right ");
+    while(x < 60){
+      x = analogRead (0);
+    }
+    lcd.clear();
+    num += 1;
   }
   else if (x < 200) {
-    lcd.print ("Up    ");
+    // lcd.print ("Up    ");
+    while(x < 200){
+      x = analogRead (0);
+    }
+    lcd.clear();
+    num += 10;
   }
   else if (x < 400){
-    lcd.print ("Down  ");
+    // lcd.print ("Down  ");
+    while(x < 400){
+      x = analogRead (0);
+    }
+    lcd.clear();
+    num -= 10;
   }
   else if (x < 600){
-    lcd.print ("Left  ");
+    // lcd.print ("Left  ");
+    
+    while(x < 600){
+      x = analogRead (0);
+    }
+    lcd.clear();
+    num -= 1;
   }
   else if (x < 800){
-    lcd.print ("Select");
+    // lcd.print ("Select");
+    while(x < 800){
+      x = analogRead (0);
+    }
+    lcd.clear();
+    num = 100;
   }
+  lcd.setCursor(0,0);
+  lcd.print("number:");
+  lcd.setCursor(1,1);
+  lcd.print(num);
 }
